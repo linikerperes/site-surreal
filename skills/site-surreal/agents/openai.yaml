@@ -1,0 +1,15 @@
+interface:
+  display_name: Site Surreal
+  short_description: Sites de alto impacto com arte sob medida e testes
+  default_prompt: Use $site-surreal para criar um site com imagens surreais e efeitos
+    marcantes que combinem com a marca. Teste os fluxos no celular e no computador
+    antes de entregar.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
