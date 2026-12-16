@@ -1,5 +1,8 @@
 """V4. Validação editorial com artefatos locais. Python 3.9+ e Pillow."""
+import argparse
 import json
+from collections import Counter
+from medir import conferir, medir, normalizar, PERFIS
 import sys
 from pathlib import Path
 from decimal import Decimal
@@ -48,20 +51,30 @@ def validar(d, base):
     rel = json.loads(arquivo(base, d["relatorio"]).read_text(encoding="utf8"))
     linhas = rel["execucoes"]
     exigir(type(rel["fluxos"]) is int and rel["fluxos"] > 0 and linhas, "Sem fluxos")
-    larguras = set()
+    formatos = Counter()
+    esperados = {(360,800,"no-preference"), (390,844,"no-preference"),
+                 (768,1024,"no-preference"), (1440,900,"no-preference"),
+                 (390,844,"reduce"), (1366,620,"no-preference")}
     for linha in linhas:
         exigir(linha["falhas"] == [] and linha["revisar"] == [], "Relatório com falha ou pendência")
         if linha["passosOK"] > 0:
             exigir(linha["telas"], "Falta captura do fluxo")
             for tela in linha["telas"]:
                 imagem(arquivo(arquivo(base, d["relatorio"]).parent, tela))
-            larguras.add(linha["width"])
-    exigir({360,390,768,1440,1366} <= larguras, "Fluxos sem todas as larguras")
-    exigir(len(linhas) >= 6 * (1 + rel["fluxos"]), "Relatório incompleto")
-    lh = json.loads(arquivo(base, d["lighthouse"]).read_text(encoding="utf8"))
-    for categoria in ("performance","accessibility"):
-        valor = lh["categories"][categoria]["score"]
-        exigir(type(valor) in (float, int) and 0 <= valor <= 1, "Medição ausente")
+            formatos[(linha["width"], linha["height"], linha["reducedMotion"], linha["nome"])] += 1
+    nomes = {chave[-1] for chave in formatos}
+    exigir(len(nomes) == rel["fluxos"] and formatos == Counter(
+        (*formato, nome) for nome in nomes for formato in esperados
+    ), "Fluxos incompletos ou repetidos. Usar nomes únicos e testar movimento reduzido")
+    exigir(len(linhas) == 6 * (1 + rel["fluxos"]), "Relatório incompleto")
+    url = normalizar(d["url"])
+    resultados = {}
+    for perfil in PERFIS:
+        caminho = arquivo(base, d["lighthouse"][perfil])
+        resultados[perfil] = conferir(json.loads(caminho.read_text(encoding="utf8")), perfil, url)
+    problemas = [erro for r in resultados.values() for erro in r["pendencias"]]
+    if problemas:
+        return {"status":"prévia", "pendencias":problemas, "lighthouse":resultados}
     referencias = d["referencias"]
     exigir(isinstance(referencias,list) and len(set(referencias)) >= 2 and all(u.startswith("https://") for u in referencias), "Faltam duas referências")
     total = Decimal(0)
@@ -76,7 +89,7 @@ def validar(d, base):
         exigir(item["fonte"] in (set(telas) | {"relatorio","lighthouse"}), "Fonte desconhecida")
         total += Decimal(str(nota)) * peso
     media = total / 100
-    return dict(status="aprovado" if media >= Decimal("9.5") else "prévia", nota=float(media), diferencas=deltas)
+    return dict(status="aprovado" if media >= Decimal("9.5") else "prévia", nota=float(media), diferencas=deltas, lighthouse=resultados)
 
 
 def avaliar(dados, base=Path.cwd()):
@@ -87,7 +100,21 @@ def avaliar(dados, base=Path.cwd()):
 
 
 if __name__ == "__main__":
-    entrada = Path(sys.argv[1]).resolve()
-    resultado = avaliar(json.loads(entrada.read_text(encoding="utf8")), entrada.parent)
-    print(json.dumps(resultado, ensure_ascii=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("arquivo", type=Path)
+    parser.add_argument("--medir", action="store_true", help="Executar Lighthouse antes de avaliar")
+    args = parser.parse_args()
+    entrada = args.arquivo.resolve()
+    try:
+        dados = json.loads(entrada.read_text(encoding="utf8"))
+        if args.medir:
+            coleta = medir(dados["url"], entrada.parent)
+            if coleta["pendencias"]:
+                print(json.dumps(coleta, ensure_ascii=False, indent=2))
+                sys.exit(2)
+            dados["lighthouse"] = coleta["lighthouse"]
+        resultado = avaliar(dados, entrada.parent)
+    except (ValueError, KeyError, OSError, TypeError) as erro:
+        parser.error(str(erro))
+    print(json.dumps(resultado, ensure_ascii=False, indent=2))
     sys.exit(0 if resultado["status"] == "aprovado" else 2)

@@ -59,3 +59,27 @@ node "$S/navegador.cjs" --autoteste
 ```
 
 Se o projeto já tem Playwright compatível, aproveite a dependência existente. Veja [Validação V4](skills/site-surreal/validacao.md) para testar um site real e diferenciar navegação, simulação e integração.
+
+## Lighthouse completo para celular e computador
+
+Na raiz da cópia baixada, atualize instalações locais existentes da Site Surreal V4 com `python3 atualizar-lighthouse.py` (Windows: `py -3 atualizar-lighthouse.py`). O atualizador verifica o conteúdo anterior antes de gravar e preserva edições locais divergentes.
+
+**Testar a demonstração no Mac** com Google Chrome, Node 22.19+ ou 24 LTS, npm e Python 3.9+:
+
+```sh
+bash medir-demo.command
+```
+
+Na primeira execução, o comando instala Lighthouse 13 em uma pasta de cache do usuário. Ele serve apenas a demonstração em uma porta local temporária, faz uma navegação por perfil e encerra o servidor. Abra o relatório em `~/Documents/Site-Surreal-Relatorios`. As imagens da demonstração dependem da internet.
+
+**Testar seu próprio site** na raiz do projeto de teste com a prévia local já aberta e Pillow disponível:
+
+```sh
+S="$HOME/.agents/skills/site-surreal"
+npm install --save-dev lighthouse@13
+python3 "$S/medir.py" http://localhost:4173/ ../evidencias
+# Quando a ficha editorial estiver preenchida, repetir a medição e decidir:
+python3 "$S/arena.py" ../evidencias/avaliacao.json --medir
+```
+
+Cada perfil exige desempenho ≥ 90, acessibilidade ≥ 95, boas práticas ≥ 95 e SEO ≥ 95. O resumo inclui FCP, LCP, TBT, CLS e Speed Index. Uma falha, medição ausente ou relatório incompatível bloqueia a aprovação, independentemente da nota editorial. As duas medições são de laboratório. Consulte o protocolo da skill para montar a ficha.
