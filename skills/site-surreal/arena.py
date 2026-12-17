@@ -8,7 +8,7 @@ from pathlib import Path
 from decimal import Decimal
 from PIL import Image, ImageChops, ImageStat
 
-PESOS = dict(originalidade=20, direcao=15, fotografia=15, efeitos=15,
+PESOS = dict(direcao=15, fotografia=15, efeitos=15,
              conversao=10, mobile=10, funcionamento=10, desempenho=5)
 
 
@@ -36,10 +36,78 @@ def diferenca(a, b):
     return round(sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3, 3)
 
 
-def validar(d, base):
+def impedimento_identidade(d, base):
+    """Conferir o registro do julgamento do revisor, não julgar as imagens."""
+    def texto(valor, campo):
+        exigir(isinstance(valor, str) and valor.strip(), "Preencha " + campo)
+        return " ".join(valor.casefold().split())
+
+    try:
+        autor, revisor = (texto(d[k], k) for k in ("autor", "revisor"))
+        exigir(autor != revisor, "Solicitar revisão independente")
+        identidade = d["identidade"]
+        tipos = {"redesign": "site_atual", "novo_sem_versao_anterior": "referencia_setor"}
+        referencia = identidade["referencia"]
+        exigir(referencia["tipo"] == tipos[identidade["contexto"]],
+               "Redesign exige site atual; projeto novo exige referência do setor")
+        texto(referencia["origem"], "origem da referência")
+        exigir(all(identidade[k] is True for k in ("primeiraTela", "nomeLogoCobertos", "semAnimacao")),
+               "Registrar a primeira tela, com nome e logo cobertos e sem animação")
+        arquivos = set()
+        for perfil in PERFIS:
+            par = identidade["capturas"][perfil]
+            tamanhos = []
+            for lado in ("referencia", "proposta"):
+                caminho = arquivo(base, par[lado])
+                exigir(caminho not in arquivos, "Usar um arquivo por captura de identidade")
+                arquivos.add(caminho)
+                with Image.open(caminho) as foto:
+                    largura, altura = foto.size
+                    largura_ok = 320 <= largura <= 480 if perfil == "mobile" else largura >= 1024
+                    exigir(foto.format == "PNG" and largura_ok and altura >= 300,
+                           "Captura de identidade inadequada para " + perfil)
+                    foto.load()
+                    tamanhos.append(foto.size)
+            exigir(tamanhos[0] == tamanhos[1], "Comparar capturas de " + perfil + " no mesmo tamanho")
+
+        parecer = identidade["parecer"]
+        texto(parecer, "parecer comparativo de identidade")
+        resultado = identidade["resultado"]
+        exigir(resultado in ("aprovado", "reprovado", "pendente"), "Decisão de identidade inválida")
+        if resultado == "pendente":
+            return {"status": "identidade pendente", "pendencia": parecer}
+
+        frase = identidade["frasePrincipal"]
+        texto(frase["texto"], "frase principal")
+        texto(frase["justificativa"], "justificativa da frase principal")
+        exigir(type(frase["especifica"]) is bool, "Registrar se a frase principal é específica")
+        if resultado == "reprovado" or frase["especifica"] is False:
+            return {"status": "reprovado em identidade",
+                    "pendencia": parecer if resultado == "reprovado" else frase["justificativa"]}
+
+        sinais = identidade["sinais"]
+        exigir(isinstance(sinais, list) and len(sinais) >= 2, "Registrar dois sinais específicos do projeto")
+        reconhecidos = set()
+        for sinal in sinais:
+            reconhecidos.add(texto(sinal["observacao"], "o que foi reconhecido na tela"))
+            texto(sinal["justificativa"], "por que o sinal não serve para outro projeto")
+        exigir(len(reconhecidos) >= 2, "Registrar dois sinais distintos")
+    except (KeyError, TypeError, ValueError, OSError, Image.DecompressionBombError) as erro:
+        detalhe = ("Campo ausente ou inválido: " + str(erro)) if isinstance(erro, KeyError) else str(erro)
+        return {"status": "identidade pendente", "pendencia": detalhe}
+    return None
+
+
+def validar(d, base, medir_agora=False):
+    bloqueio = impedimento_identidade(d, base)
+    if bloqueio:
+        return bloqueio
+    if medir_agora:
+        coleta = medir(d["url"], base)
+        if coleta["pendencias"]:
+            return {"status": "prévia", **coleta}
+        d = {**d, "lighthouse": coleta["lighthouse"]}
     exigir(d.get("fluxoTestado") is True and d.get("falhasCriticas") == [], "Fluxo pendente ou falha crítica")
-    autor, revisor = (d[k].strip().casefold() for k in ("autor", "revisor"))
-    exigir(autor and revisor and autor != revisor, "Solicitar revisão independente")
     telas = {k: imagem(arquivo(base, d["telas"][k])) for k in ("desktop","mobile","acao","A","B","C")}
     exigir(telas["desktop"][0][0] >= 1024 and telas["mobile"][0][0] <= 480, "Conferir larguras")
     exigir(telas["desktop"][0] == telas["acao"][0], "Comparar no mesmo tamanho")
@@ -88,13 +156,13 @@ def validar(d, base):
         vistos.add(frase)
         exigir(item["fonte"] in (set(telas) | {"relatorio","lighthouse"}), "Fonte desconhecida")
         total += Decimal(str(nota)) * peso
-    media = total / 100
+    media = total / sum(PESOS.values())
     return dict(status="aprovado" if media >= Decimal("9.5") else "prévia", nota=float(media), diferencas=deltas, lighthouse=resultados)
 
 
-def avaliar(dados, base=Path.cwd()):
+def avaliar(dados, base=Path.cwd(), *, medir_agora=False):
     try:
-        return validar(dados, Path(base).resolve())
+        return validar(dados, Path(base).resolve(), medir_agora=medir_agora)
     except (KeyError, TypeError, AttributeError, ValueError, OSError, Image.DecompressionBombError) as erro:
         return {"status":"prévia", "pendencia":str(erro)}
 
@@ -107,13 +175,7 @@ if __name__ == "__main__":
     entrada = args.arquivo.resolve()
     try:
         dados = json.loads(entrada.read_text(encoding="utf8"))
-        if args.medir:
-            coleta = medir(dados["url"], entrada.parent)
-            if coleta["pendencias"]:
-                print(json.dumps(coleta, ensure_ascii=False, indent=2))
-                sys.exit(2)
-            dados["lighthouse"] = coleta["lighthouse"]
-        resultado = avaliar(dados, entrada.parent)
+        resultado = avaliar(dados, entrada.parent, medir_agora=args.medir)
     except (ValueError, KeyError, OSError, TypeError) as erro:
         parser.error(str(erro))
     print(json.dumps(resultado, ensure_ascii=False, indent=2))

@@ -18,8 +18,6 @@ Para criação ou redesign completo, quando autorizado e disponível, inspeciona
 
 Produzir três pranchas visuais distintas e descrever cada uma em uma frase. Variar ponto de vista, suporte, tipografia, narrativa e ação. Trocar só a cor não cria uma segunda direção. Selecionar a que melhor traduza o produto e funcione com a cena congelada. Evitar aprovações intermediárias desnecessárias. Não copiar composição, código, marca ou imagens da referência.
 
-Fazer o teste do concorrente. Cobrir logo e nome. Identificar pelo menos dois vestígios concretos da marca, por exemplo, o gesto de aplicação e uma textura exclusiva. Se o mesmo texto vende qualquer serviço, reescrevê-lo com um substantivo específico e uma ação verificável. Renovar a ideia se os únicos diferenciais forem os efeitos. Rever cartões idênticos, pílulas, faíscas, brilhos roxos, números sem fonte, slogans genéricos, frases em três blocos e galerias sem contexto.
-
 ## Direção fotográfica
 
 Definir uma pequena ficha de cena antes de gerar arte. Indicar produto preservado, material, gesto real, única quebra da física, direção da luz e sombra, textura, lente, posição da câmera, profundidade, referência de escala, contraste, ponto focal, área para texto, proporção horizontal e enquadramento vertical. Usar um mesmo tratamento de cor nos planos. Obter imagens reais para prova de produto e criar imagens de campanha originais quando necessário. Não redesenhar rótulos ou a marca oficial com o gerador. Não apresentar ilustração como foto de obra entregue. Conferir reflexos, bordas, mãos, anatomia, texto acidental, perspectiva e sombras em tamanho real. Sobrepor textos legíveis em HTML e manter uma composição expressiva sem movimento.
@@ -47,7 +45,11 @@ Para fotorrealismo, partir de uma câmera plausível. Experimentar 35 mm para am
 
 Escolher efeitos que compartilhem uma causa visual. Usar, conforme o caso, partículas que se agregam à matéria, deformação WebGL, parallax por planos, transições entre vistas, tipografia cinética ou atração magnética apenas em ponteiro preciso. Preservar a área de clique estável. Prever cena estática para perda de contexto gráfico e redução de movimento. Se o gesto falhar, devolver imediatamente o controle à navegação convencional.
 
-Revisar as capturas de desktop e celular. Cobrir o logotipo, trocar mentalmente a marca pela de um concorrente e apontar duas características reconhecíveis. Localizar uma frase que só este negócio poderia comprovar. Inspecionar repetição de cartões, ícones, gradientes e entradas idênticas. Verificar se a foto informa ou apenas preenche espaço. Identificar a cena memorável e tentar concluir a ação com ela congelada. Se o resultado parecer intercambiável, refazer a composição ou o texto e comparar as capturas. Tratar isso como crítica de design, sem inferir autoria humana ou automática.
+**Prova obrigatória de identidade.** Em redesign, capturar a primeira tela do site atual antes de substituí-la. Em projeto novo, escolher uma referência comparável do setor e declarar que não existe versão anterior. Comparar essa base lado a lado com a primeira tela da proposta em celular e desktop, com as mesmas dimensões em cada par, sem animação e com nome e logo cobertos nos dois lados. Se a base exigida não estiver disponível, deixar a identidade pendente; não trocar o site atual por um concorrente em redesign.
+
+O revisor independente deve apontar dois sinais distintos do projeto, localizar onde aparecem nas capturas e explicar por que cada um não serviria, sem adaptação, para outro projeto do setor. Aplicar o mesmo teste à frase principal: nome e slogan genérico não são prova. Paleta, fonte, efeito e aparência premium não bastam. Comparar o que permaneceu, se tornou mais reconhecível ou se perdeu em cada tamanho. Uma foto real pode carregar identidade que um render mais polido não preserva. O julgamento é sobre especificidade do projeto, não sobre autoria humana ou automática.
+
+Se a proposta for intercambiável ou perder identidade em relação ao site atual, registrar **reprovado em identidade** e indicar o que precisa voltar ou mudar. Se faltar evidência, registrar **identidade pendente**. Nenhum dos dois estados permite aprovação, mesmo com média 10. A melhor entre as propostas novas não está automaticamente aprovada nem demonstrou superar o site atual.
 
 ## Arena V4 obrigatória antes da entrega
 
@@ -55,7 +57,6 @@ Exigir revisão independente para aprovação. Defender a melhor justificativa p
 
 | Critério | Peso | Evidência |
 |---|---:|---|
-| originalidade | 20 | Prova sem logo e comparação com concorrente |
 | direcao | 15 | Hierarquia, composição, tipografia e continuidade entre telas |
 | fotografia | 15 | Recortes, fidelidade, iluminação e detalhes da campanha |
 | efeitos | 15 | Transição observada, interação e alternativa estática |
@@ -64,6 +65,6 @@ Exigir revisão independente para aprovação. Defender a melhor justificativa p
 | funcionamento | 10 | Fluxos críticos, falha e recuperação |
 | desempenho | 5 | Medição, teclado, contraste e movimento reduzido |
 
-Calcular a média ponderada dividindo a soma dos produtos por 100. Comparar com 9,5 antes de arredondar. Sem evidências completas, omitir a nota global. Uma falha crítica ou ação principal sem teste impede aprovação. Abaixo do limite, corrigir o maior problema, testar e reavaliar. Se não houver melhoria viável, entregar como prévia e explicar a lacuna. Respeitar pedidos de auditoria sem editar o projeto.
+Identidade é uma condição separada, não uma nota. Com a identidade aprovada, calcular a média ponderada dividindo a soma dos produtos pela soma dos pesos (80). Comparar com 9,5 antes de arredondar. Sem evidências completas, omitir a nota global. Uma falha crítica ou ação principal sem teste impede aprovação. Abaixo do limite, corrigir o maior problema, testar e reavaliar. Se não houver melhoria viável, entregar como prévia e explicar a lacuna. Respeitar pedidos de auditoria sem editar o projeto.
 
 Usar o esquema em protocolo.md e validar com arena.py.

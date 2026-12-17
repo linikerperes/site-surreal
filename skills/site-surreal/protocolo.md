@@ -2,7 +2,7 @@
 
 Para criação integral, antes de programar a solução final, materializar três pranchas visuais A, B e C em PNG. Variar enquadramento, hierarquia, ponto de vista e gesto. Mostrar as três ou guardar as capturas para comparação, justificar a escolha e respeitar direção já aprovada. Em auditoria, usar as pranchas fornecidas e registrar o que faltar.
 
-Abrir duas referências premiadas do setor. Registrar URL da premiação, categoria, data, observação da experiência, diferença para o projeto e uma decisão testável. Conferir o site original se disponível. Se houver só uma capa, declarar o limite. Comparar também com um concorrente. Inspecionar fotografia a 100% e no celular, incluindo sombras, reflexos, recorte, textura, anatomia, rótulos e fidelidade. Cobrir logo e confrontar com outra marca. Revisar manualmente clichês e autoria. O índice de diferença mede pixels, sem julgar originalidade.
+Abrir duas referências premiadas do setor. Registrar URL da premiação, categoria, data, observação da experiência, diferença para o projeto e uma decisão testável. Conferir o site original se disponível. Se houver só uma capa, declarar o limite. Comparar também com um concorrente. Inspecionar fotografia a 100% e no celular, incluindo sombras, reflexos, recorte, textura, anatomia, rótulos e fidelidade. A pesquisa não substitui a base da prova de identidade.
 
 Usar efeitos.css como ponto de partida. Aplicar surreal-cena no contêiner, surreal-lente na imagem, surreal-luz ou surreal-corte na camada decorativa. Respeitar redução de movimento. Testar navegação durante o efeito. Inspecionar início, clímax, desfecho e fluxo completo.
 
@@ -20,15 +20,21 @@ Para medir e decidir no mesmo comando, executar:
 
     python3 "$S/arena.py" ../evidencias/avaliacao.json --medir
 
-Cada comando cria uma pasta privada nova com mobile.json, desktop.json e resumo.json. O modo --medir ignora relatórios anteriores e usa a coleta atual sem editar o arquivo de entrada. Para rever essa execução sem repetir a coleta, copiar os campos url e lighthouse de resumo.json para avaliacao.json e rodar sem --medir. Relatórios únicos antigos precisam de nova medição.
+Cada coleta cria uma pasta privada nova com mobile.json, desktop.json e resumo.json. O modo --medir só inicia a coleta após a prova de identidade passar; ignora relatórios anteriores e usa a coleta atual sem editar o arquivo de entrada. Para rever essa execução sem repetir a coleta, copiar os campos url e lighthouse de resumo.json para avaliacao.json e rodar sem --medir. Relatórios únicos antigos precisam de nova medição.
 
 Usar uma navegação por perfil. Exigir desempenho ≥ 90, acessibilidade ≥ 95, boas práticas ≥ 95 e SEO ≥ 95 em cada um. Não compensar falhas com a média editorial ou com o outro dispositivo. Mostrar os oito resultados, os critérios reprovados e a data de coleta. Ausência, erro ou divergência de perfil, URL ou métrica impede aprovação. Saída 2 indica prévia ou erro. Consultar as auditorias no JSON de cada dispositivo para orientar reparos. Repetir em todas as páginas críticas e após cada correção.
 
 Registrar FCP, LCP, TBT e Speed Index em milissegundos e CLS sem unidade. Testar teclado e interação em separado. Os resultados são de laboratório. O modo snapshot não mede o carregamento. INP de campo exige dados de uso real.
 
-Solicitar a um revisor distinto, quando disponível e autorizado, que examine a entrega e evidências sem conhecer as notas anteriores. Registrar autoria verdadeira, objeção principal, teste e decisão. Um revisor simulado pelo próprio autor conta como autor. Identificadores diferentes são declarações, sem autenticação.
+## Parecer de identidade e decisão editorial
 
-Criar avaliacao.json dentro da pasta privada de evidências. Usar este esquema, preenchendo notas para as oito chaves de estudio.md e caminhos relativos que existam.
+Solicitar a um revisor distinto, quando disponível e autorizado, que examine as telas e evidências sem conhecer as notas anteriores. Registrar autoria verdadeira, objeção principal, teste e decisão. Um revisor simulado pelo próprio autor conta como autor. Identificadores diferentes são declarações, sem autenticação.
+
+Aplicar o [teste do Estúdio](estudio.md#produção-e-auditoria-de-identidade) à primeira tela. Identificar em `referencia.origem` a URL ou a versão exata da base comparada. Usar `redesign` com `site_atual`; só usar `novo_sem_versao_anterior` com `referencia_setor` se não existir versão anterior. Guardar quatro PNGs separados: base e proposta em cada perfil, no mesmo tamanho dentro do par. Registrar se as capturas são da primeira tela, com nome e logo cobertos e sem animação.
+
+No `parecer`, comparar a identidade nos dois perfis, indicando o que se manteve, se destacou ou se perdeu. Registrar na `frasePrincipal` o texto (ou sua ausência) e por que é ou não específico. Para `resultado: "aprovado"`, a frase deve ser específica e a comparação deve sustentar pelo menos dois sinais distintos, com localização na tela e justificativa de por que não serviriam a outro projeto sem adaptação. Se a proposta for genérica ou perder identidade, usar `"reprovado"`, mesmo que não haja dois sinais para listar. Se não puder concluir, usar `"pendente"`.
+
+Criar avaliacao.json dentro da pasta privada de evidências. Preencher as sete notas de estudio.md e usar caminhos relativos que existam.
 
     {
       "autor":"identificação do autor", "revisor":"identificação do revisor",
@@ -36,7 +42,24 @@ Criar avaliacao.json dentro da pasta privada de evidências. Usar este esquema, 
       "referencias":["https://exemplo.invalid/a","https://exemplo.invalid/b"],
       "telas":{"A":"a.png","B":"b.png","C":"c.png","desktop":"inicio.png","mobile":"celular.png","acao":"depois.png"},
       "relatorio":"teste/relatorio.json","url":"http://localhost:4173/","lighthouse":{"mobile":"lh-exemplo/mobile.json","desktop":"lh-exemplo/desktop.json"},
+      "identidade":{
+        "contexto":"redesign","referencia":{"tipo":"site_atual","origem":"https://exemplo.invalid/atual"},
+        "primeiraTela":true,"nomeLogoCobertos":true,"semAnimacao":true,
+        "capturas":{
+          "desktop":{"referencia":"identidade/atual-desktop.png","proposta":"identidade/proposta-desktop.png"},
+          "mobile":{"referencia":"identidade/atual-mobile.png","proposta":"identidade/proposta-mobile.png"}
+        },
+        "parecer":"Em ambas as larguras, a abertura mantém o retrato dos fundadores e torna legível a marca de restauro antes escondida pela dobra.",
+        "frasePrincipal":{"texto":"Restauramos o relógio da Estação Norte, peça por peça.","especifica":true,"justificativa":"Nomeia a encomenda documentada e o trabalho executado, não uma promessa aplicável a qualquer oficina."},
+        "sinais":[
+          {"observacao":"Retrato dos fundadores na bancada da primeira tela.","justificativa":"Mostra as pessoas reais desta oficina no local onde trabalham."},
+          {"observacao":"Inscrição de restauro ao lado do mostrador no detalhe da abertura.","justificativa":"Identifica a intervenção documentada no relógio daquela estação."}
+        ],
+        "resultado":"aprovado"
+      },
       "notas":{"mobile":{"nota":8,"fonte":"mobile","evidencia":"O botão de orçamento permanece visível após trocar a cor."}}
     }
 
-Substituir todos os exemplos. Capturar desktop e acao na mesma resolução. Usar como fonte uma chave de telas, relatorio ou lighthouse. Executar python3 arena.py avaliacao.json com Pillow. Saída 2 indica prévia. A média mínima é 9,5. Se faltar uma ferramenta ou evidência, apresentar o trabalho e as lacunas sem aprovação automática. A verificação de arquivos e texto não comprova veracidade. Corrigir defeitos e repetir, sem ajustar notas para alcançar o corte.
+Substituir todos os exemplos. Capturar desktop e acao na mesma resolução. Usar como fonte da nota uma chave de telas, relatorio ou lighthouse. Executar python3 arena.py avaliacao.json com Pillow. Saída 0 indica aprovação; saída 2 indica ausência de aprovação. Registro de identidade incompleto ou inválido retorna `identidade pendente`; rejeição fundamentada retorna `reprovado em identidade`. Só depois de passar essa etapa valem os demais critérios, incluindo média mínima de 9,5.
+
+O código confere se o registro, o parecer e as capturas existem e se a decisão permite prosseguir. Não confirma a procedência da base, o mascaramento ou a qualidade do julgamento por conta própria. Diferença de pixels, Lighthouse e campos preenchidos não demonstram identidade. Corrigir defeitos e repetir, sem ajustar notas para alcançar o corte.

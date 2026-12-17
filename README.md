@@ -4,7 +4,7 @@ Skill para criar, redesenhar ou avaliar sites com direção de arte própria, fo
 
 ## Instalação no Codex
 
-É necessário ter o Git e acesso ao repositório privado `linikerperes/site-surreal`. Se usar o GitHub CLI, autentique-se com `gh auth login` e, se necessário, execute `gh auth setup-git` para habilitar a autenticação de clones HTTPS.
+É necessário ter o Git. A versão atual está na branch `main` do repositório público `linikerperes/site-surreal`.
 
 No terminal, execute o bloco abaixo para disponibilizar a skill em todos os seus projetos:
 
@@ -17,6 +17,7 @@ No terminal, execute o bloco abaixo para disponibilizar a skill em todos os seus
     exit 1
   fi
   temp="$(mktemp -d)"
+  trap 'rm -rf "$temp"' EXIT
   git clone --depth 1 https://github.com/linikerperes/site-surreal.git "$temp/repo"
   mkdir -p "$(dirname "$destino")"
   mkdir "$destino"
@@ -62,7 +63,7 @@ Se o projeto já tem Playwright compatível, aproveite a dependência existente.
 
 ## Lighthouse completo para celular e computador
 
-Na raiz da cópia baixada, atualize instalações locais existentes da Site Surreal V4 com `python3 atualizar-lighthouse.py` (Windows: `py -3 atualizar-lighthouse.py`). O atualizador verifica o conteúdo anterior antes de gravar e preserva edições locais divergentes.
+A [prova de identidade](skills/site-surreal/estudio.md#produção-e-auditoria-de-identidade) é obrigatória antes da Arena: em redesign, compare a proposta com a primeira tela do site atual; em projeto novo, registre a referência do setor. Identidade reprovada ou pendente bloqueia a aprovação mesmo com média 10. Use o [protocolo de evidências](skills/site-surreal/protocolo.md) para preencher a ficha atual; fichas antigas sem o registro de identidade ficam pendentes.
 
 **Testar a demonstração no Mac** com Google Chrome, Node 22.19+ ou 24 LTS, npm e Python 3.9+:
 
