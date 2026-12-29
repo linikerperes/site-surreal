@@ -1,12 +1,38 @@
 # Site Surreal V4
 
-Skill para criar, redesenhar ou avaliar sites com direção de arte própria, fotografia surreal fotorrealista e testes de navegação. Tem três modos: Premium, Cinema e Insano. A skill só é ativada quando selecionada ou chamada pelo nome; não instala plugins nem dá acesso a serviços externos.
+Skill para o Codex que cria, redesenha ou avalia sites. Antes de programar, ela monta três direções visuais em imagem para você comparar. A escolhida vira página e passa por teste no navegador.
+
+[Ver na página das skills](https://www.liniker.site/skills#site-surreal)
+
+É para quem vai fazer o site de uma loja, de uma marca ou um portfólio e quer ver opções antes de decidir. As imagens usam fotografia realista com uma cena impossível ligada ao produto, como uma engrenagem do tamanho de um prédio.
+
+| O que você pede | O que recebe |
+|---|---|
+| Só os conceitos | A proposta visual, com as direções para comparar. São imagens, ainda não dá para navegar nelas. |
+| O site ou o redesign | A página programada, com o que foi testado, o que foi simulado e o que ficou pendente. |
+| Uma avaliação | Os problemas encontrados. Ela só altera o site se você pedir. |
+
+São três modos de movimento e impacto:
+
+- **Premium:** arquitetura, serviços e catálogo técnico. Um gesto revela uma camada ou muda a luz.
+- **Cinema:** lançamento e história de marca. A rolagem liga os capítulos.
+- **Insano:** campanha experimental, moda e esporte. A cena é 3D e responde ao toque.
+
+A skill só entra quando você a seleciona ou chama pelo nome. Ela não instala plugins nem dá acesso a serviços externos. Criar fotos novas depende de o seu Codex ter um gerador de imagem. Sem ele, a skill usa os materiais que você tiver e avisa o que ficou provisório.
+
+## Experimente
+
+Depois de instalar, copie este pedido para uma sessão nova do Codex.
+
+```text
+$site-surreal Crie três propostas para o site da minha oficina de impressão 3D. Quero ver as peças de perto no celular. Por enquanto, só os conceitos em imagem.
+```
 
 ## Instalação no Codex
 
-É necessário ter o Git. A versão atual está na branch `main` do repositório público `linikerperes/site-surreal`.
+**O bloco abaixo é para o Terminal do macOS ou do Linux.** Ele não funciona no PowerShell do Windows. Você precisa do Git.
 
-No terminal, execute o bloco abaixo para disponibilizar a skill em todos os seus projetos:
+Ele copia a skill para a sua pasta de usuário, e ela passa a valer em todos os seus projetos. Se já houver uma instalação, ele para sem sobrescrever nada.
 
 ```sh
 (
@@ -26,15 +52,27 @@ No terminal, execute o bloco abaixo para disponibilizar a skill em todos os seus
 )
 ```
 
-Para instalar só em um projeto, rode o mesmo bloco na raiz dele e troque a linha `destino=...` por `destino="$PWD/.agents/skills/site-surreal"`. Se já houver uma instalação, mova a versão anterior para fora de `.agents/skills` antes de repetir o bloco. Abra uma nova sessão do Codex e invoque com:
+Para instalar só em um projeto, rode o mesmo bloco na raiz dele e troque a linha `destino=...` por `destino="$PWD/.agents/skills/site-surreal"`. Para atualizar, mova a versão anterior para fora de `.agents/skills` e repita o bloco. A versão atual está na branch `main` deste repositório.
 
-> $site-surreal Quero três direções para redesenhar este site. Por enquanto, entregue apenas os conceitos.
+Abra uma nova sessão do Codex e confira se a skill responde:
 
-[Documentação do Codex sobre o diretório de skills](https://developers.openai.com/api/reference/cli).
+```text
+$site-surreal Qual é a sua versão e quais são os três modos? Não comece um projeto.
+```
 
-## Dependências dos testes
+Para redesenhar um site que já existe, abra o projeto dele no Codex e peça:
 
-As instruções da skill não têm dependências. Para executar os verificadores incluídos, defina `S` com o caminho da instalação:
+```text
+$site-surreal Quero três direções para redesenhar este site. Por enquanto, entregue apenas os conceitos.
+```
+
+[Documentação do Codex sobre skills](https://learn.chatgpt.com/docs/build-skills).
+
+Se você só quer usar a skill, a instalação termina aqui. O restante é para quem vai rodar os verificadores.
+
+## Rodar os verificadores
+
+As instruções da skill não têm dependências. Os verificadores têm. Para executá-los, defina `S` com o caminho da instalação:
 
 ```sh
 S="$HOME/.agents/skills/site-surreal"
@@ -42,7 +80,7 @@ python3 "$S/prova-estatica.py"                 # Python 3.9+
 node --test "$S/prova-pedido.cjs"              # Node.js 18+
 ```
 
-A Arena editorial usa Pillow. Instale-o em um ambiente virtual e rode:
+A Arena editorial, que dá nota às telas do site, usa Pillow. Instale-o em um ambiente virtual e rode:
 
 ```sh
 python3 -m venv .venv-surreal
@@ -83,4 +121,4 @@ python3 "$S/medir.py" http://localhost:4173/ ../evidencias
 python3 "$S/arena.py" ../evidencias/avaliacao.json --medir
 ```
 
-Cada perfil exige desempenho ≥ 90, acessibilidade ≥ 95, boas práticas ≥ 95 e SEO ≥ 95. O resumo inclui FCP, LCP, TBT, CLS e Speed Index. Uma falha, medição ausente ou relatório incompatível bloqueia a aprovação, independentemente da nota editorial. As duas medições são de laboratório. Consulte o protocolo da skill para montar a ficha.
+Cada perfil exige desempenho ≥ 90, acessibilidade ≥ 95, boas práticas ≥ 95 e SEO ≥ 95. O resumo inclui FCP, LCP, TBT, CLS e Speed Index. Uma falha, medição ausente ou relatório incompatível bloqueia a aprovação, independentemente da nota editorial. As duas medições são de laboratório: o perfil de celular é simulado no Chrome e não substitui abrir o site em um aparelho. Consulte o protocolo da skill para montar a ficha.
