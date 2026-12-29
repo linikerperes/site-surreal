@@ -122,3 +122,7 @@ python3 "$S/arena.py" ../evidencias/avaliacao.json --medir
 ```
 
 Cada perfil exige desempenho ≥ 90, acessibilidade ≥ 95, boas práticas ≥ 95 e SEO ≥ 95. O resumo inclui FCP, LCP, TBT, CLS e Speed Index. Uma falha, medição ausente ou relatório incompatível bloqueia a aprovação, independentemente da nota editorial. As duas medições são de laboratório: o perfil de celular é simulado no Chrome e não substitui abrir o site em um aparelho. Consulte o protocolo da skill para montar a ficha.
+
+## Licença
+
+[MIT](LICENSE). Você pode usar, alterar e redistribuir, inclusive em trabalho pago, mantendo o aviso de autoria. As fotos da demonstração vêm do Unsplash e seguem a licença de lá.
