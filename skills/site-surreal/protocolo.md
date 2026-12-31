@@ -1,10 +1,12 @@
-# V4 — avaliação reproduzível
+# V5.1 — avaliação reproduzível
 
-Para criação integral, antes de programar a solução final, materializar três pranchas visuais A, B e C em PNG. Variar enquadramento, hierarquia, ponto de vista e gesto. Mostrar as três ou guardar as capturas para comparação, justificar a escolha e respeitar direção já aprovada. Em auditoria, usar as pranchas fornecidas e registrar o que faltar.
+Para criação integral sem direção previamente aprovada ou delegação explícita, antes de programar a solução final, materializar três pranchas visuais A, B e C em PNG. Variar enquadramento, hierarquia, ponto de vista e gesto. Mostrar as três, recomendar e aguardar escolha explícita conforme SKILL.md. Guardar também as capturas. Em auditoria, usar as pranchas fornecidas e registrar o que faltar.
 
-Abrir duas referências premiadas do setor. Registrar URL da premiação, categoria, data, observação da experiência, diferença para o projeto e uma decisão testável. Conferir o site original se disponível. Se houver só uma capa, declarar o limite. Comparar também com um concorrente. Inspecionar fotografia a 100% e no celular, incluindo sombras, reflexos, recorte, textura, anatomia, rótulos e fidelidade. A pesquisa não substitui a base da prova de identidade.
+Reutilizar as evidências da seleção em SKILL.md. Só citar prêmio verificado. Se houver apenas uma referência, não duplicar links para obter nota. Inspecionar fotografia a 100% e no celular, incluindo sombras, reflexos, recorte, textura, anatomia, rótulos e fidelidade. Cobrir logo e confrontar com outra marca. Revisar manualmente clichês e autoria. O índice de diferença mede pixels, sem julgar originalidade.
 
-Usar efeitos.css como ponto de partida. Aplicar surreal-cena no contêiner, surreal-lente na imagem, surreal-luz ou surreal-corte na camada decorativa. Respeitar redução de movimento. Testar navegação durante o efeito. Inspecionar início, clímax, desfecho e fluxo completo.
+Somente se a proposta escolhida justificar, usar efeitos.css como ponto de partida. Aplicar surreal-cena no contêiner, surreal-lente na imagem, surreal-luz ou surreal-corte na camada decorativa. Respeitar redução de movimento. Testar navegação durante o efeito. Inspecionar início, clímax, desfecho e fluxo completo.
+
+Na criação do zero, reservar uma referência comparável do setor. Para a aprovação editorial completa, arena.py requer as pranchas A/B/C e duas URLs HTTPS distintas já examinadas. Aproveitar evidências existentes. Se faltarem, registrar a pendência sem ultrapassar a cota, repetir pesquisas ou inventar dados. O bloqueio é da aprovação editorial e não impede entregar uma prévia ou testar uma correção pontual.
 
 Executar validacao.md com nomes únicos por fluxo e guardar relatório e telas. Verificar a matriz com as seis configurações, incluindo 390 × 844 com e sem redução de movimento.
 

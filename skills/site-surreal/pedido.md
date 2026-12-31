@@ -1,4 +1,4 @@
-# V4 — escolha, envio e confirmação
+# V5.1 — escolha, envio e confirmação
 
 Teste a ação principal por clique e toque com os efeitos ativos, durante a entrada e após a animação. Se houver falha, confira a captura e o elemento sobre o centro do botão. Teste por teclado e com movimento reduzido também. Não force cliques.
 

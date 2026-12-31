@@ -1,9 +1,7 @@
 interface:
-  display_name: Site Surreal
-  short_description: Sites de alto impacto com arte sob medida e testes
-  default_prompt: Use $site-surreal para criar um site com imagens surreais e efeitos
-    marcantes que combinem com a marca. Teste os fluxos no celular e no computador
-    antes de entregar.
+  display_name: Site Surreal 5.1 · Arena
+  short_description: Três direções visuais e referências sob demanda
+  default_prompt: Use $site-surreal para criar três prévias para desktop e celular e aguarde minha escolha antes de desenvolver.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

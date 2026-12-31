@@ -1,24 +1,32 @@
-# Site Surreal V4
+# Site Surreal 5.1 · Revisão Arena
 
-Skill para o Codex que cria, redesenha ou avalia sites. Antes de programar, ela monta três direções visuais em imagem para você comparar. A escolhida vira página e passa por teste no navegador.
+Skill para criar, redesenhar e avaliar sites no Codex. Em um projeto completo, você recebe três propostas visuais para computador e celular antes de escolher o que será desenvolvido.
 
-[Ver na página das skills](https://www.liniker.site/skills#site-surreal)
+[Ver na página das skills](https://www.liniker.site/skills#site-surreal) · [Instruções da skill](skills/site-surreal/SKILL.md)
 
-É para quem vai fazer o site de uma loja, de uma marca ou um portfólio e quer ver opções antes de decidir. As imagens usam fotografia realista com uma cena impossível ligada ao produto, como uma engrenagem do tamanho de um prédio.
+## Como funciona
 
-| O que você pede | O que recebe |
-|---|---|
-| Só os conceitos | A proposta visual, com as direções para comparar. São imagens, ainda não dá para navegar nelas. |
-| O site ou o redesign | A página programada, com o que foi testado, o que foi simulado e o que ficou pendente. |
-| Uma avaliação | Os problemas encontrados. Ela só altera o site se você pedir. |
+1. A skill usa a mesma oferta e o mesmo conteúdo nas três propostas. Varia a estrutura, a tipografia, a narrativa ou a interação e verifica a leitura de títulos longos no celular.
+2. Você escolhe A, B, C ou pede uma combinação. Se o movimento for decisivo, a proposta inclui uma demonstração ou três quadros identificados como simulação.
+3. Depois da escolha, a skill prototipa a primeira tela, compara com a proposta e testa o fluxo principal. Para entregas completas, preserva a prova de identidade, a revisão editorial e os testes da versão 4.
 
-São três modos de movimento e impacto:
+Se você pedir só conceitos, a entrega termina nas prévias. Auditorias não alteram o site. Correções pontuais usam os padrões do projeto e testam a área afetada sem reiniciar a escolha visual.
 
-- **Premium:** arquitetura, serviços e catálogo técnico. Um gesto revela uma camada ou muda a luz.
-- **Cinema:** lançamento e história de marca. A rolagem liga os capítulos.
-- **Insano:** campanha experimental, moda e esporte. A cena é 3D e responde ao toque.
+## Referências sob demanda
 
-A skill só entra quando você a seleciona ou chama pelo nome. Ela não instala plugins nem dá acesso a serviços externos. Criar fotos novas depende de o seu Codex ter um gerador de imagem. Sem ele, a skill usa os materiais que você tiver e avisa o que ficou provisório.
+O catálogo reúne **27 links em cinco guias**. A skill abre o guia correspondente à decisão em aberto.
+
+| Guia | Uso | Links |
+|---|---|---:|
+| [Design](skills/site-surreal/fontes/design.md) | Marca, tipografia e fluxo | 5 |
+| [Estrutura](skills/site-surreal/fontes/estrutura.md) | HTML e frameworks | 4 |
+| [Cenas](skills/site-surreal/fontes/cenas.md) | Rolagem e movimento | 8 |
+| [Detalhes](skills/site-surreal/fontes/detalhes.md) | Componentes e estados | 6 |
+| [Código](skills/site-surreal/fontes/codigo.md) | Técnicas e bibliotecas | 4 |
+
+O limite padrão é de **três leituras de inspiração por pedido**, incluindo revisões e tentativas sem sucesso. Pode ser zero. A skill registra o saldo no contexto do projeto. Documentação, licenças, validações e pesquisas pedidas expressamente ficam fora da cota. É uma orientação de uso, sem garantia de economia em tokens.
+
+Premium, Cinema e Insano são opções de direção visual. A linguagem depende da marca. Sem acesso a imagens ou referências, a skill usa os materiais disponíveis e indica as limitações. A ativação é explícita pelo nome.
 
 ## Experimente
 
@@ -97,7 +105,7 @@ npx playwright install chromium
 node "$S/navegador.cjs" --autoteste
 ```
 
-Se o projeto já tem Playwright compatível, aproveite a dependência existente. Veja [Validação V4](skills/site-surreal/validacao.md) para testar um site real e diferenciar navegação, simulação e integração.
+Se o projeto já tem Playwright compatível, aproveite a dependência existente. Veja [Validação 5.1](skills/site-surreal/validacao.md) para testar um site real e diferenciar navegação, simulação e integração.
 
 ## Lighthouse completo para celular e computador
 

@@ -1,4 +1,4 @@
-# V4 • como demonstrar que funciona
+# V5.1 • como demonstrar que funciona
 
 Ler também references/testes.md. Usar caminhos absolutos resolvidos a partir da pasta desta skill. Se estiverem disponíveis como recursos remotos, obter os arquivos necessários pelo fluxo suportado pelo ambiente. Respeitar restrições do navegador e nunca contorná-las. Se os scripts não estiverem disponíveis, executar os cenários equivalentes pelos meios permitidos e registrar a cobertura real.
 

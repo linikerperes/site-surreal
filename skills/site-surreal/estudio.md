@@ -1,4 +1,4 @@
-# Estúdio V4 • marca, fotografia e movimento
+# Estúdio V5.1 • marca, fotografia e movimento
 
 ## Escolher o modo
 
@@ -14,9 +14,9 @@ Não transformar os modos em botões públicos sem pedido. Misturar intensidades
 
 ## Pesquisar e decidir
 
-Para criação ou redesign completo, quando autorizado e disponível, inspecionar dois ou três projetos premiados relevantes e um concorrente real. Procurar projetos no [Awwwards](https://www.awwwards.com/) e no [The FWA](https://thefwa.com/). Verificar a premiação e abrir o trabalho original quando acessível. Registrar internamente link, o que foi observado, o princípio aproveitável e o que evitar. Diferenciar observação de uma capa e experiência navegada. Nunca alegar uma pesquisa que falhou. Sem internet, recorrer ao material da marca e declarar o limite. Em revisão pontual, preservar o sistema existente.
+Seguir o orçamento global do SKILL.md. Registrar internamente link, o que foi observado, o princípio aproveitável e o que evitar. Diferenciar observação de uma capa e experiência navegada. Nunca alegar uma pesquisa que falhou. Sem internet, recorrer ao material da marca e declarar o limite. Em revisão pontual, preservar o sistema existente.
 
-Produzir três pranchas visuais distintas e descrever cada uma em uma frase. Variar ponto de vista, suporte, tipografia, narrativa e ação. Trocar só a cor não cria uma segunda direção. Selecionar a que melhor traduza o produto e funcione com a cena congelada. Evitar aprovações intermediárias desnecessárias. Não copiar composição, código, marca ou imagens da referência.
+Produzir três pranchas visuais distintas e descrever cada uma em uma frase. Variar ponto de vista, suporte, tipografia, narrativa e ação. Trocar só a cor não cria uma segunda direção. Recomendar uma direção e aguardar a escolha conforme escolha.md. Não copiar composição, código, marca ou imagens da referência.
 
 ## Direção fotográfica
 
@@ -39,7 +39,7 @@ Explicitar o que se oferece, a quem serve e o próximo passo. Usar comparação 
 
 ## Produção e auditoria de identidade
 
-Consultar também [Godly](https://godly.website/), [Land-book](https://land-book.com/), [Lapa Ninja](https://www.lapa.ninja/) ou [SiteInspire](https://www.siteinspire.com/) conforme o projeto. Variar as três propostas pelo conceito. Explorar, por exemplo, um gesto do ofício, o produto em uso e uma transformação impossível da matéria. Para cada proposta renderizar a abertura em duas proporções, nomear a ação central e explicar por que seria difícil confundir com outra marca. Selecionar pela clareza, autoria e viabilidade.
+Variar as três propostas pelo conceito. Explorar, por exemplo, um gesto do ofício, o produto em uso e uma transformação impossível da matéria. Para cada proposta renderizar a abertura em duas proporções, nomear a ação central e explicar por que seria difícil confundir com outra marca. Recomendar pela clareza, autoria e viabilidade.
 
 Para fotorrealismo, partir de uma câmera plausível. Experimentar 35 mm para ambientação, 85 mm para produto ou macro para relevo. Especificar microtextura, variações naturais de acabamento, luz de recorte, sombra de contato e reflexos coerentes. Conferir lado a lado com a referência real e com a versão móvel. Regenerar cenas inconsistentes. Manter marcas e rótulos reais em camada própria.
 
@@ -51,9 +51,9 @@ O revisor independente deve apontar dois sinais distintos do projeto, localizar 
 
 Se a proposta for intercambiável ou perder identidade em relação ao site atual, registrar **reprovado em identidade** e indicar o que precisa voltar ou mudar. Se faltar evidência, registrar **identidade pendente**. Nenhum dos dois estados permite aprovação, mesmo com média 10. A melhor entre as propostas novas não está automaticamente aprovada nem demonstrou superar o site atual.
 
-## Arena V4 obrigatória antes da entrega
+## Arena editorial na entrega integral
 
-Exigir revisão independente para aprovação. Defender a melhor justificativa para o efeito dominante, apontar seu custo para o visitante e decidir com base nas telas e nos testes. Para cada critério registrar nota de 0 a 10, evidência concreta e defeito prioritário. Usar 5 para execução básica, 8 para solução consistente com lacunas e 10 para execução excepcional demonstrada. Marcar como pendente qualquer item sem evidência.
+A rubrica editorial não inicia o torneio de ideias. Exigir revisão independente para aprovação. Defender a melhor justificativa para o efeito dominante, apontar seu custo para o visitante e decidir com base nas telas e nos testes. Para cada critério registrar nota de 0 a 10, evidência concreta e defeito prioritário. Usar 5 para execução básica, 8 para solução consistente com lacunas e 10 para execução excepcional demonstrada. Marcar como pendente qualquer item sem evidência.
 
 | Critério | Peso | Evidência |
 |---|---:|---|
