@@ -1,4 +1,4 @@
-"""V4. Validação editorial com artefatos locais. Python 3.9+ e Pillow."""
+"""Site Surreal 5.1. Validação editorial com artefatos locais. Python 3.9+ e Pillow."""
 import argparse
 import json
 from collections import Counter

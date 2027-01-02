@@ -8,7 +8,7 @@ Skill para criar, redesenhar e avaliar sites no Codex. Em um projeto completo, v
 
 1. A skill usa a mesma oferta e o mesmo conteúdo nas três propostas. Varia a estrutura, a tipografia, a narrativa ou a interação e verifica a leitura de títulos longos no celular.
 2. Você escolhe A, B, C ou pede uma combinação. Se o movimento for decisivo, a proposta inclui uma demonstração ou três quadros identificados como simulação.
-3. Depois da escolha, a skill prototipa a primeira tela, compara com a proposta e testa o fluxo principal. Para entregas completas, preserva a prova de identidade, a revisão editorial e os testes da versão 4.
+3. Depois da escolha, a skill prototipa a primeira tela, compara com a proposta e testa o fluxo principal. Para entregas completas, aplica a prova de identidade, a revisão editorial e os testes da versão 5.1.
 
 Se você pedir só conceitos, a entrega termina nas prévias. Auditorias não alteram o site. Correções pontuais usam os padrões do projeto e testam a área afetada sem reiniciar a escolha visual.
 
